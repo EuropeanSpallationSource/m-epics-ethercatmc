@@ -97,7 +97,7 @@ class AxisCom:
 
         if self.log_debug:
             print(
-                f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {filnam} get {fullname} ret={ret}"
+                f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {filnam} get {fullname} ret={ret!r}"
             )
 
         if ret is None:
