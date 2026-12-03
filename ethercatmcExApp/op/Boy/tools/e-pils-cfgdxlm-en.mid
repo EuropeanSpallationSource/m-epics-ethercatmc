@@ -25,7 +25,7 @@
     <foreground_color>
       <color name="IO InputPV Fg" red="0" green="0" blue="0" />
     </foreground_color>
-    <height>24</height>
+    <height>16</height>
     <name>LED Template_51</name>
     <off_color>
       <color name="IO PV OFF" red="149" green="125" blue="71" />
@@ -50,10 +50,10 @@
     <tooltip>$(P)$(M)-CfgDLLM-En-RB</tooltip>
     <visible>true</visible>
     <widget_type>LED</widget_type>
-    <width>12</width>
+    <width>16</width>
     <wuid>4e24840a:1610d0e2d18:-6f5a</wuid>
-    <x>11</x>
-    <y>105</y>
+    <x>7</x>
+    <y>101</y>
   </widget>
 
   <widget typeId="org.csstudio.opibuilder.widgets.LED" version="1.0.0">
@@ -83,7 +83,7 @@
     <foreground_color>
       <color name="IO InputPV Fg" red="0" green="0" blue="0" />
     </foreground_color>
-    <height>24</height>
+    <height>16</height>
     <name>LED Template_51</name>
     <off_color>
       <color name="IO PV OFF" red="149" green="125" blue="71" />
@@ -108,8 +108,8 @@
     <tooltip>CfgDHLM-En-RB</tooltip>
     <visible>true</visible>
     <widget_type>LED</widget_type>
-    <width>12</width>
+    <width>16</width>
     <wuid>4e24840a:1610d0e2d18:-6f5a</wuid>
     <x>279</x>
-    <y>105</y>
+    <y>101</y>
   </widget>
