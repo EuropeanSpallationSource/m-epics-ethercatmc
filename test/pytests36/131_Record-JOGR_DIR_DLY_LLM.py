@@ -31,7 +31,7 @@ class Test(unittest.TestCase):
     rdbd = axisCom.get(".RDBD")
 
     margin = 2.1
-    # motorRecord stops jogging 1 second before reaching HLM
+    # motorRecord stops jogging 1 second before reaching LLM
     jog_start_pos = llm + jvel + margin
 
     msta = int(axisCom.get(".MSTA"))
@@ -58,9 +58,9 @@ class Test(unittest.TestCase):
             self.axisCom.putDbgStrToLOG("Failed " + str(tc_no), wait=True)
         assert testPassed
 
-    # close-toHLM
-    def test_TC_1212(self):
-        tc_no = "1212"
+    # close-toLLM
+    def test_TC_1312(self):
+        tc_no = "1312"
         self.axisCom.putDbgStrToLOG("Start " + str(int(tc_no)), wait=True)
         testPassed = False
         msta = int(self.axisCom.get(".MSTA"))
@@ -109,17 +109,17 @@ class Test(unittest.TestCase):
             if self.axisMr.jogToTheEnd:
                 if lvio != 0:
                     testPassed = False
-                stoppedCloseToHlm = self.axisMr.calcAlmostEqual(
-                    tc_no, self.hlm, rbv, 2 * self.rdbd
+                stoppedCloseToLlm = self.axisMr.calcAlmostEqual(
+                    tc_no, self.llm, rbv, 2 * self.rdbd
                 )
-                if not stoppedCloseToHlm:
+                if not stoppedCloseToLlm:
                     testPassed = False
             else:
                 if lvio != 1:
                     testPassed = False
-                stoppedCloseToHlm = None
+                stoppedCloseToLlm = None
             print(
-                f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {filnam} {tc_no} testPassed={testPassed} jogOK={jogOK} lvio={lvio} miss={miss} stoppedCloseToHlm={stoppedCloseToHlm} msta={self.axisMr.getMSTAtext(msta)}"
+                f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {filnam} {tc_no} testPassed={testPassed} jogOK={jogOK} lvio={lvio} miss={miss} stoppedCloseToLlm={stoppedCloseToLlm} msta={self.axisMr.getMSTAtext(msta)}"
             )
         if testPassed:
             self.axisCom.putDbgStrToLOG("passed " + str(tc_no), wait=True)
@@ -127,9 +127,9 @@ class Test(unittest.TestCase):
             self.axisCom.putDbgStrToLOG("Failed " + str(tc_no), wait=True)
         assert testPassed
 
-    # close-toHLM
-    def test_TC_1214(self):
-        tc_no = "1214"
+    # per10 UserPosition
+    def test_TC_1314(self):
+        tc_no = "1314"
         self.axisCom.putDbgStrToLOG("Start " + str(int(tc_no)), wait=True)
         testPassed = False
         msta = int(self.axisCom.get(".MSTA"))
@@ -155,7 +155,7 @@ class Test(unittest.TestCase):
             testPassed = True
             print(f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {filnam} {tc_no}")
             self.axisCom.put(".DLY", 0.0)
-            jogOK = self.axisMr.jogDirection(tc_no, 1)
+            jogOK = self.axisMr.jogDirection(tc_no, 0)
             lvio = int(self.axisCom.get(".LVIO"))
             msta = int(self.axisCom.get(".MSTA"))
             miss = int(self.axisCom.get(".MISS"))
@@ -178,23 +178,23 @@ class Test(unittest.TestCase):
             if self.axisMr.jogToTheEnd:
                 if lvio != 0:
                     testPassed = False
-                stoppedCloseToHlm = self.axisMr.calcAlmostEqual(
-                    tc_no, self.hlm, rbv, 2 * self.rdbd
+                stoppedCloseToLlm = self.axisMr.calcAlmostEqual(
+                    tc_no, self.llm, rbv, 2 * self.rdbd
                 )
-                if not stoppedCloseToHlm:
+                if not stoppedCloseToLlm:
                     testPassed = False
             else:
                 if lvio != 1:
                     testPassed = False
-                stoppedCloseToHlm = None
+                stoppedCloseToLlm = None
             print(
-                f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {filnam} {tc_no} testPassed={testPassed} jogOK={jogOK} lvio={lvio} miss={miss} stoppedCloseToHlm={stoppedCloseToHlm} msta={self.axisMr.getMSTAtext(msta)}"
+                f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {filnam} {tc_no} testPassed={testPassed} jogOK={jogOK} lvio={lvio} miss={miss} stoppedCloseToLlm={stoppedCloseToLlm} msta={self.axisMr.getMSTAtext(msta)}"
             )
-            if testPassed:
-                self.axisCom.putDbgStrToLOG("passed " + str(tc_no), wait=True)
-            else:
-                self.axisCom.putDbgStrToLOG("Failed " + str(tc_no), wait=True)
-            assert testPassed
+        if testPassed:
+            self.axisCom.putDbgStrToLOG("passed " + str(tc_no), wait=True)
+        else:
+            self.axisCom.putDbgStrToLOG("Failed " + str(tc_no), wait=True)
+        assert testPassed
 
     # Low soft limit JOGR
     def test_TC_1316(self):
@@ -246,7 +246,9 @@ class Test(unittest.TestCase):
     def test_TC_1317(self):
         tc_no = "1317"
         self.axisCom.putDbgStrToLOG("Start " + str(int(tc_no)), wait=True)
-        if self.msta & self.axisMr.MSTA_BIT_HOMED:
+        testPassed = False
+        msta = int(self.axisCom.get(".MSTA"))
+        if msta & self.axisMr.MSTA_BIT_HOMED:
             print(f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {filnam} {tc_no}")
             testPassed = self.axisMr.moveWait(tc_no, self.jog_start_pos)
             UserPosition = self.axisCom.get(".RBV", use_monitor=False)
