@@ -28,6 +28,16 @@ def lineno():
 
 
 class AxisMr:
+    MF_HOME_ON_LS = 1
+    MF_LS_RAMPDOWN = 1 << 1
+    MF_NO_STOP_ONLS = 1 << 2
+    MF_DRIVER_USES_EGU = 1 << 3
+    MF_ADJ_AFTER_HOMED = 1 << 4
+    MF_NTM_UPDATE = 1 << 5
+    MF_NOT_HOMED_PROBLEM = 1 << 6
+    MF_NO_TWEAK_ONLS = 1 << 7
+    MF_JOG_TO_THE_END = 1 << 11
+
     def __init__(self, axisCom, url_string=None):
         self.axisCom = axisCom
         self.url_string = url_string
@@ -41,6 +51,7 @@ class AxisMr:
         while now < end_seconds:
             # Dummy read to give the IOC time to start
             self.hasFieldACCSwithVBASfix = False
+            self.jogToTheEnd = False
             try:
                 vers = float(self.axisCom.get(".VERS"))
                 # 7.09 is rounded to 7.0900001xxx; use 7.091
@@ -67,8 +78,12 @@ class AxisMr:
                 # ess-master has this since 7.11
                 if vers >= 7.23:
                     self.hasFieldACCSwithVBASfix = True
+                if self.hasFieldMFLG:
+                    mflg = int(self.axisCom.get(".MFLG"))
+                    if mflg & self.MF_JOG_TO_THE_END:
+                        self.jogToTheEnd = True
                 print(
-                    f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} AxisMr.__init__ isMotorMasterAxis={self.isMotorMasterAxis} hasFieldACCS={self.hasFieldACCS} hasFieldACCSwithVBASfix={self.hasFieldACCSwithVBASfix}"
+                    f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} AxisMr.__init__ isMotorMasterAxis={self.isMotorMasterAxis} hasFieldACCS={self.hasFieldACCS} hasFieldACCSwithVBASfix={self.hasFieldACCSwithVBASfix} jogToTheEnd={self.jogToTheEnd}"
                 )
                 return
             except:  # noqa: E722
@@ -112,15 +127,6 @@ class AxisMr:
     MIP_BIT_JOG_STOP = 0x2000
     MIP_BIT_JOG_BL2 = 0x4000
     MIP_BIT_EXTERNAL = 0x8000
-
-    MF_HOME_ON_LS = 1
-    MF_LS_RAMPDOWN = 1 << 1
-    MF_NO_STOP_ONLS = 1 << 2
-    MF_DRIVER_USES_EGU = 1 << 3
-    MF_ADJ_AFTER_HOMED = 1 << 4
-    MF_NTM_UPDATE = 1 << 5
-    MF_NOT_HOMED_PROBLEM = 1 << 6
-    MF_NO_TWEAK_ONLS = 1 << 7
 
     # Values to be used for backlash test
     # Note: Make sure to use different values to hae a good
