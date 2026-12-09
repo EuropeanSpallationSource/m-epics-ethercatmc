@@ -86,7 +86,6 @@ ethercatmcIndexerAxis::ethercatmcIndexerAxis(ethercatmcController *pC,
 #endif
   memset(&drvlocal, 0, sizeof(drvlocal));
   memset(&drvlocal.dirty, 0xFF, sizeof(drvlocal.dirty));
-  drvlocal.pollScaling = PollScalingCyclic;
   /* We pretend to have an encoder (fActPosition) */
   asynMotorAxis::setIntegerParam(pC_->motorStatusHasEncoder_, 1);
 #ifdef motorFlagsNoStopProblemString
@@ -704,8 +703,7 @@ void ethercatmcIndexerAxis::pollReadBackParameters(unsigned idxAuxBits,
   }
 
   /* Read back the parameters one by one */
-  if (drvlocal.pollScaling && drvlocal.clean.paramIfOffset &&
-      (paramCtrl & PARAM_IF_ACK_MASK)) {
+  if (drvlocal.clean.paramIfOffset && (paramCtrl & PARAM_IF_ACK_MASK)) {
     /* Increment */
     drvlocal.clean.pollNowIdx++;
     int counter = 255;
@@ -713,35 +711,11 @@ void ethercatmcIndexerAxis::pollReadBackParameters(unsigned idxAuxBits,
         drvlocal.clean.pollNowParams[drvlocal.clean.pollNowIdx];
     while (paramIndex && paramIndexIsReadLaterInBackground(paramIndex) &&
            (counter > 0)) {
-      switch (drvlocal.pollScaling) {
-        case PollScalingOnce: {
-          if (drvlocal.clean.param_read_ok_once[paramIndex]) {
-            drvlocal.clean.pollNowIdx++;
-            paramIndex =
-                drvlocal.clean.pollNowParams[drvlocal.clean.pollNowIdx];
-            if (!paramIndex) {
-              /* wrap around */
-              drvlocal.clean.pollNowIdx = 0;
-              paramIndex =
-                  drvlocal.clean.pollNowParams[drvlocal.clean.pollNowIdx];
-            }
-          } else {
-            counter = 0;
-          }
-        } break;
-        default:
-        case PollScalingNo:
-        case PollScalingCyclic:
-          /* fall through */
-          counter = 0;
-          break;
-      }
       asynPrint(pC_->pasynUserController_, ASYN_TRACE_FLOW,
                 "%spollParam(%d)pollNowIdx=%u paramIndex=%u pollInBG=%d "
-                "pollScaling=%d param_read_ok_once=%d counter=%d\n",
+                "param_read_ok_once=%d counter=%d\n",
                 modNamEMC, axisNo_, drvlocal.clean.pollNowIdx, paramIndex,
                 paramIndexIsReadLaterInBackground(paramIndex),
-                drvlocal.pollScaling,
                 drvlocal.clean.param_read_ok_once[paramIndex], counter);
       counter--;
     }
@@ -1940,11 +1914,6 @@ asynStatus ethercatmcIndexerAxis::setIntegerParam(int function, int value) {
       default:
         status = setGenericIntegerParam(function, value);
     }
-  } else if (function == pC_->defAsynPara.ethercatmcPollScaling_) {
-    asynPrint(pC_->pasynUserController_, ASYN_TRACE_INFO,
-              "%ssetIntegerParam(%d PollScaling_)=%d\n", modNamEMC, axisNo_,
-              value);
-    drvlocal.pollScaling = value;
   } else if (function == pC_->defAsynPara.ethercatmcPwrAuto_) {
     asynPrint(pC_->pasynUserController_, ASYN_TRACE_INFO,
               "%ssetIntegerParam(%d PwrAuto_)=%d\n", modNamEMC, axisNo_, value);

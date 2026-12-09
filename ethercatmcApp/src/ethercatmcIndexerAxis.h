@@ -35,12 +35,6 @@ typedef enum {
    Or: Use the doCallbacksEnum() function to update the
    record from our cpp-code */
 
-typedef enum {
-  PollScalingNo = 0,
-  PollScalingOnce = 1,
-  PollScalingCyclic = 2,
-} PollScalingType;
-
 #define MAX_AUX_BIT_AS_BI_RECORD 24
 
 extern "C" {
@@ -160,7 +154,6 @@ class epicsShareClass ethercatmcIndexerAxis : public asynMotorAxis {
       int asynFunctionAuxBitAsBiRecord[MAX_AUX_BIT_AS_BI_RECORD];
     } clean;
     double paramIFstartTime;
-    int pollScaling;
   } drvlocal;
 
 #ifndef motorMessageTextString
