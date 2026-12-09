@@ -386,8 +386,6 @@ ethercatmcController::ethercatmcController(const char *portName,
               &defAsynPara.ethercatmcNamAux22_);
   createParam(ethercatmcNamAux23_String, asynParamOctet,
               &defAsynPara.ethercatmcNamAux23_);
-  createParam(ethercatmcPollScalingString, asynParamInt32,
-              &defAsynPara.ethercatmcPollScaling_);
   createParam(ethercatmcPwrAutoString, asynParamInt32,
               &defAsynPara.ethercatmcPwrAuto_);
   createParam(ethercatmcCfgVELO_RBString, asynParamFloat64,
