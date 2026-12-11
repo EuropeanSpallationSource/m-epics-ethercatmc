@@ -1,4 +1,6 @@
 #!/bin/sh
+LC_ALL=C
+export LC_ALL
 FILE=$1
 shift
 BASENAME=$1
